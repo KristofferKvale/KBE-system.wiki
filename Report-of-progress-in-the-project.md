@@ -14,8 +14,8 @@ The project folder is devided into the folders data, DFAs, html and python. The 
 The python scripts are customer_handler, db_coms and product_checker. Customer_handler contains the http server, and is the main script for this project. Anything connected to the database is outsourced to the db_coms script, and anything regarding checking the parameters of the chair is done in the product_checker script. The way the parameters of the chair is checked as is, is through the use of a class named Rule in the product_checker script. I have so far implemented max and min values for both sitting height and back angle. This Rule class might be replaced with some system on the fuseki server. Independent of wheter this class will be replaced or not, I will in a later version include a page on the website where a user with special permissions can log in and see existing rules, as well as add new ones.
 
 Here you can see some UML diagrams of a couple of the things a user could do on the website (some of these are not implemented, as mentioned above):
-![Order chair UML diagram](https://imgur.com/6lRLx4P)
-![Change and save chair UML diagram](https://imgur.com/m1uMDhh)
-![Login UML diagram](https://imgur.com/zAh6mvr)
+![Order chair UML diagram](https://i.imgur.com/6lRLx4P.png)
+![Change and save chair UML diagram](https://i.imgur.com/m1uMDhh.png)
+![Login UML diagram](https://i.imgur.com/zAh6mvr.png)
 
 [video showing how to order as is](https://youtu.be/GcmivDWe5u8)
