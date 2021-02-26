@@ -1,0 +1,21 @@
+First of all, my name is Kristoffer S. Kvale, and I work on this project alone. For my template chair I have decided to go for a dining chair with the parameters sitting height and back angle. At least with regards to sitting height I felt like this would be a "higher level parameter" for the costumer, rather than for instance leg lenght. I have during this first part of the project had some issues with several pieces of software, resulting in some issues existing in this deliverable. However I see no resason for these issues to persist.
+
+Starting with what choices that has been made, and what technologies are used as is;
+
+For data storage I currently use an sql database in path. Communication with the database is done using python and sqlite3. All direct connection with the database is done in the db_coms python file, and this is helpful if/when I change data storage from in path sql to fuseki. All I have to do at that point is make the fuseki equvilent of each main function and name them the same, and I wont have to do any big changes in other files. There is also an issue with the current version where storing the chair_id of the user doesn't work, so that changes are always done to the first chair in the database, but as the database system will be changed this is not an issue that necessarily has to be handled directly.
+
+For customer page serving I decided to extract that into html files, and use "not best practices" as is for dynamic content by replacing html comments with content like feedback and chair information on the chair customization page. The html files will be worked on further to add some more design to the pages through css, as well as trying to find a better way of including dynamic content, most likely by using javascript.
+
+The chair information, now as basic text, will in a future version include a picture of the product from the model in Siemens NX. Currently there are some issues with the template file, and when those are fixed the work on getting this screenshot and sending it to the customer can start. The template file as intended to work right now has a simple block as the back, in the future when the template file is fixed I intend to replace the back of the chair with either a more naturally curved block or a combination of "sticks".
+
+The architecture of this project as is;
+The project folder is devided into the folders data, DFAs, html and python. The data folder contains the database in path and will in the future contain the above mentioned screenshots from Siemens NX. The DFAs folder contains a template folder for the template file, and also one attempt at making an instance of the chair. The html folder contains the html files for the different pages of the website, some not yet implemented, like the login page. Finally the python folder contains the python scripts used in the project.
+
+The python scripts are customer_handler, db_coms and product_checker. Customer_handler contains the http server, and is the main script for this project. Anything connected to the database is outsourced to the db_coms script, and anything regarding checking the parameters of the chair is done in the product_checker script. The way the parameters of the chair is checked as is, is through the use of a class named Rule in the product_checker script. I have so far implemented max and min values for both sitting height and back angle. This Rule class might be replaced with some system on the fuseki server. Independent of wheter this class will be replaced or not, I will in a later version include a page on the website where a user with special permissions can log in and see existing rules, as well as add new ones.
+
+Here you can see some UML diagrams of a couple of the things a user could do on the website (some of these are not implemented, as mentioned above):
+![Order chair UML diagram](https://imgur.com/6lRLx4P)
+![Change and save chair UML diagram](https://imgur.com/m1uMDhh)
+![Login UML diagram](https://imgur.com/zAh6mvr)
+
+[video showing how to order as is](https://youtu.be/GcmivDWe5u8)
